@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديث المنيو</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #DC2626 0%, #EA580C 100%);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #DC2626;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        button {
+            background: linear-gradient(135deg, #DC2626 0%, #EA580C 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .success {
+            display: none;
+            color: #10B981;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-text {
+            display: none;
+            color: #10B981;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="success" id="successIcon">✓</div>
+        <h1 id="title">🔄 تحديث المنيو</h1>
+        <p id="message">اضغط على الزر لتحديث المنيو بالمنتجات الجديدة من القائمة</p>
+        <button onclick="updateMenu()" id="updateBtn">تحديث المنيو الآن</button>
+        <p class="success-text" id="successText">تم تحديث المنيو بنجاح! ✨</p>
+    </div>
+
+    <script>
+        function updateMenu() {
+            // Clear old menu data
+            localStorage.removeItem('menuItems');
+            localStorage.removeItem('cart');
+
+            // Show success
+            document.getElementById('successIcon').style.display = 'block';
+            document.getElementById('title').textContent = 'تم التحديث! 🎉';
+            document.getElementById('message').style.display = 'none';
+            document.getElementById('updateBtn').style.display = 'none';
+            document.getElementById('successText').style.display = 'block';
+
+            // Redirect to main page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

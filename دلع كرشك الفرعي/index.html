@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دلع كرشك - منيو مطعم دلع كرشك بورفؤاد. اكتشف تشكيلتنا الواسعة من الساندويتشات والبرجر والمكرونات والوجبات!">
+  <title>دلع كرشك | المنيو</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <img src="./images/logo.jpeg" alt="دلع كرشك" class="navbar-logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#flipbook">المنيو المصور</a></li>
+      <li><a href="#menu">المنيو</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="toggleMobileMenu()">الرئيسية</a>
+    <a href="#flipbook" onclick="toggleMobileMenu()">المنيو المصور</a>
+    <a href="#menu" onclick="toggleMobileMenu()">المنيو</a>
+    <a href="#contact" onclick="toggleMobileMenu()">تواصل معنا</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>🔥 دلع كرشك واختار أكلك</h1>
+      <p>تشكيلة واسعة من أشهى الساندويتشات والبرجر والوجبات - بورفؤاد</p>
+      <a href="#menu" class="btn-primary">تصفح المنيو</a>
+    </div>
+  </section>
+
+  <!-- Flipbook Section -->
+  <section class="flipbook-section" id="flipbook">
+    <div class="section-header">
+      <h2>📖 المنيو المصور</h2>
+      <p>قلّب في صفحات المنيو</p>
+    </div>
+    <div class="flipbook-container">
+      <button class="flip-btn flip-prev" id="flipPrev" onclick="flipPage(-1)">❮</button>
+      <div class="book-wrapper">
+        <div class="book" id="book">
+          <div class="page active" data-page="0">
+            <img src="./images/Menu 1.jpeg" alt="منيو 1">
+          </div>
+          <div class="page" data-page="1">
+            <img src="./images/WhatsApp Image 2026-02-01 at 10.49.21 PM (1).jpeg" alt="منيو 2">
+          </div>
+          <div class="page" data-page="2">
+            <img src="./images/WhatsApp Image 2026-03-14 at 8.38.35 AM.jpeg" alt="منيو 3">
+          </div>
+          <div class="page" data-page="3">
+            <img src="./images/WhatsApp Image 2026-03-14 at 8.38.35 AM (1).jpeg" alt="منيو 4">
+          </div>
+          <div class="page" data-page="4">
+            <img src="./images/WhatsApp Image 2026-03-14 at 8.38.35 AM (2).jpeg" alt="منيو 5">
+          </div>
+        </div>
+      </div>
+      <button class="flip-btn flip-next" id="flipNext" onclick="flipPage(1)">❯</button>
+    </div>
+    <div class="page-indicator" id="pageIndicator">
+      <span class="page-dot active" onclick="goToPage(0)"></span>
+      <span class="page-dot" onclick="goToPage(1)"></span>
+      <span class="page-dot" onclick="goToPage(2)"></span>
+      <span class="page-dot" onclick="goToPage(3)"></span>
+      <span class="page-dot" onclick="goToPage(4)"></span>
+    </div>
+    <p class="page-counter" id="pageCounter">1 / 5</p>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <h2>📋 المنيو</h2>
+      <p>اختر القسم اللي عاوزه</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs-wrapper">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" data-cat="all">🍽️ الكل</button>
+        <button class="cat-tab" data-cat="shami">🫓 عيش شامي</button>
+        <button class="cat-tab" data-cat="souri">🫓 عيش سوري</button>
+        <button class="cat-tab" data-cat="eftekasat">⭐ افتكاسات دلع كرشك</button>
+        <button class="cat-tab" data-cat="eggs">🍳 سندوتشات البيض</button>
+        <button class="cat-tab" data-cat="cheese">🧀 سندوتشات الجبن</button>
+        <button class="cat-tab" data-cat="chicken-sand">🍗 ساندويتشات فراخ</button>
+        <button class="cat-tab" data-cat="meat-sand">🥩 ساندويتشات اللحوم</button>
+        <button class="cat-tab" data-cat="chicken-burger">🍔 تشيكن برجر</button>
+        <button class="cat-tab" data-cat="beef-burger">🍔 برجر لحم</button>
+        <button class="cat-tab" data-cat="smash">💥 ركن السماش</button>
+        <button class="cat-tab" data-cat="nightmare">👹 كوابيس برجر</button>
+        <button class="cat-tab" data-cat="pasta">🍝 مكرونات</button>
+        <button class="cat-tab" data-cat="rizo">🍚 أطباق ريزو</button>
+        <button class="cat-tab" data-cat="toast">🍞 توستات</button>
+        <button class="cat-tab" data-cat="maria">🥘 ماريا</button>
+        <button class="cat-tab" data-cat="meals">🍱 وجبات دلع كرشك</button>
+        <button class="cat-tab" data-cat="single-meals">🍛 وجبات سنجل</button>
+        <button class="cat-tab" data-cat="trays">🥗 صواني</button>
+        <button class="cat-tab" data-cat="fries">🍟 فرايز</button>
+        <button class="cat-tab" data-cat="pastry">🥐 فطير حلو وحادق</button>
+        <button class="cat-tab" data-cat="extras">➕ اضافات</button>
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-container" id="menuContainer">
+      <!-- Will be populated by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="./images/logo.jpeg" alt="دلع كرشك" class="footer-logo-img">
+        <p class="footer-tagline">دلع كرشك واختار أكلك</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-item">
+          <span class="footer-icon">📞</span>
+          <span>01222927092 - 01115860608</span>
+        </div>
+        <div class="footer-item">
+          <span class="footer-icon">📍</span>
+          <span>بورفؤاد - ع سور كلية الهندسة - بجوار كافيه مزاج مباشرة</span>
+        </div>
+      </div>
+      <p class="copyright">© 2026 دلع كرشك. جميع الحقوق محفوظة.</p>
+      <p id="amir">Made with ❤️ by Amir Nasser</p>
+      <a href="https://wa.me/201227101754" id="amir">01227101754</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

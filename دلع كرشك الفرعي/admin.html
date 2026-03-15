@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دلع كرشك | لوحة التحكم</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🔥</div>
+            <h2>لوحة التحكم</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-btn">تسجيل الدخول</button>
+                <p class="error-message" id="loginError">اسم المستخدم أو كلمة المرور غير صحيحة</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container" id="adminDashboard" style="display: none;">
+        <!-- Mobile Toggle Button -->
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">🔥</div>
+                    <h2>دلع كرشك</h2>
+                </div>
+                <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active" onclick="showSection('dashboard')"><span
+                                class="nav-icon">📊</span><span class="nav-text">لوحة التحكم</span></a></li>
+                    <li><a href="#" onclick="showSection('orders')"><span class="nav-icon">📦</span><span
+                                class="nav-text">الطلبات</span></a></li>
+                    <li><a href="#" onclick="showSection('menu')"><span class="nav-icon">🍔</span><span
+                                class="nav-text">القائمة</span></a></li>
+                    <li><a href="#" onclick="showSection('offers')"><span class="nav-icon">🎁</span><span
+                                class="nav-text">العروض</span></a></li>
+                    <li><a href="#" onclick="showSection('settings')"><span class="nav-icon">⚙️</span><span
+                                class="nav-text">الإعدادات</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-to-store"><span class="nav-icon">🏠</span><span class="nav-text">العودة
+                        للمتجر</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="admin-header">
+                <div class="header-right">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                    <h2 id="sectionTitle">لوحة التحكم</h2>
+                </div>
+                <div class="header-left">
+                    <div class="admin-info">
+                        <div class="admin-avatar">👤</div>
+                        <span class="admin-name">المدير</span>
+                    </div>
+                    <button class="logout-btn" onclick="handleLogout()">
+                        <span class="logout-icon">🚪</span>
+                        <span class="logout-text">خروج</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Wrapper -->
+            <div class="dashboard-content">
+
+                <!-- Dashboard Section -->
+                <section id="dashboardSection">
+                    <div class="stats-grid">
+                        <div class="stat-card pending">
+                            <h4>طلبات اليوم</h4>
+                            <div class="value" id="totalOrders">0</div>
+                        </div>
+                        <div class="stat-card pending">
+                            <h4>قيد الانتظار</h4>
+                            <div class="value" id="pendingOrders">0</div>
+                        </div>
+                        <div class="stat-card preparing">
+                            <h4>جاري التحضير</h4>
+                            <div class="value" id="preparingOrders">0</div>
+                        </div>
+                        <div class="stat-card delivery">
+                            <h4>في الطريق</h4>
+                            <div class="value" id="deliveryOrders">0</div>
+                        </div>
+                        <div class="stat-card delivered">
+                            <h4>تم التوصيل</h4>
+                            <div class="value" id="deliveredOrders">0</div>
+                        </div>
+                        <div class="stat-card revenue">
+                            <h4>إجمالي الإيرادات</h4>
+                            <div class="value" id="totalRevenue">0 جنيه</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>آخر الطلبات</h3>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>العميل</th>
+                                        <th>الإجمالي</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="ordersSection" style="display: none;">
+                    <!-- Orders Header -->
+                    <div class="orders-page-header">
+                        <div class="orders-title-row">
+                            <div class="orders-title">
+                                <h3>📦 إدارة الطلبات</h3>
+                                <span class="orders-count" id="ordersCountBadge">0 طلب</span>
+                            </div>
+                            <div class="orders-search-wrapper">
+                                <div class="orders-search-box">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" id="orderSearch"
+                                        placeholder="بحث بالاسم، الهاتف، أو رقم الطلب..." oninput="searchOrders()">
+                                    <button class="search-clear-btn" onclick="clearOrderSearch()" title="مسح">✕</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Filter Tabs -->
+                        <div class="orders-filter-tabs">
+                            <button class="filter-tab active" onclick="filterOrders('all')" data-filter="all">
+                                <span class="tab-icon">📋</span>
+                                <span class="tab-text">الكل</span>
+                                <span class="tab-count" id="allOrdersCount">0</span>
+                            </button>
+                            <button class="filter-tab" onclick="filterOrders('pending')" data-filter="pending">
+                                <span class="tab-icon">⏳</span>
+                                <span class="tab-text">قيد الانتظار</span>
+                                <span class="tab-count pending" id="pendingFilterCount">0</span>
+                            </button>
+                            <button class="filter-tab" onclick="filterOrders('preparing')" data-filter="preparing">
+                                <span class="tab-icon">👨‍🍳</span>
+                                <span class="tab-text">جاري التحضير</span>
+                                <span class="tab-count preparing" id="preparingFilterCount">0</span>
+                            </button>
+                            <button class="filter-tab" onclick="filterOrders('delivery')" data-filter="delivery">
+                                <span class="tab-icon">🚗</span>
+                                <span class="tab-text">في الطريق</span>
+                                <span class="tab-count delivery" id="deliveryFilterCount">0</span>
+                            </button>
+                            <button class="filter-tab" onclick="filterOrders('delivered')" data-filter="delivered">
+                                <span class="tab-icon">✅</span>
+                                <span class="tab-text">تم التوصيل</span>
+                                <span class="tab-count delivered" id="deliveredFilterCount">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Orders Grid -->
+                    <div class="orders-grid" id="ordersGrid">
+                        <!-- Order cards will be rendered here by JavaScript -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="orders-empty-state" id="ordersEmptyState" style="display: none;">
+                        <div class="empty-icon">📭</div>
+                        <h4>لا توجد طلبات</h4>
+                        <p>لم يتم العثور على طلبات مطابقة للبحث أو الفلتر المحدد</p>
+                    </div>
+                </section>
+
+                <!-- Menu Section -->
+                <section id="menuSection" style="display: none;">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>إدارة القائمة</h3>
+                            <button class="add-item-btn" onclick="openMenuModal()">+ إضافة صنف</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="menu-table">
+                                <thead>
+                                    <tr>
+                                        <th>الصورة</th>
+                                        <th>الاسم</th>
+                                        <th>الوصف</th>
+                                        <th>الفئة</th>
+                                        <th>السعر</th>
+                                        <th>عرض</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="menuTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Offers Section -->
+                <section id="offersSection" style="display: none;">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>إدارة العروض</h3>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الصنف</th>
+                                        <th>السعر الأصلي</th>
+                                        <th>نسبة الخصم</th>
+                                        <th>السعر بعد الخصم</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="offersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settingsSection" style="display: none;">
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>⚙️ إعدادات النظام</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>حالة نظام الطلبات</h4>
+                                    <p>تفعيل أو تعطيل إمكانية استقبال الطلبات من العملاء</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="systemToggle" onchange="toggleSystemStatus()"
+                                            checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                    <span class="status-label" id="systemStatusLabel">مفعّل</span>
+                                </div>
+                            </div>
+                            <div class="setting-note" id="systemOffNote" style="display: none;">
+                                <span>⚠️</span>
+                                <p>النظام معطّل حالياً. العملاء لا يمكنهم إضافة منتجات للسلة أو إتمام الطلبات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div><!-- /.dashboard-content -->
+        </main>
+    </div>
+
+    <!-- Menu Item Modal -->
+    <div class="modal-overlay" id="menuModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="menuModalTitle">إضافة صنف جديد</h3>
+                <button class="close-modal" onclick="closeMenuModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="menuForm" onsubmit="saveMenuItem(event)">
+                    <input type="hidden" id="editItemId">
+                    <div class="form-group">
+                        <label>اسم الصنف</label>
+                        <input type="text" id="itemName" placeholder="مثال: برجر دجاج" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="itemDescription" rows="2" placeholder="وصف مختصر للصنف"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الفئة</label>
+                        <select id="itemCategory" required>
+                            <option value="meals">وجبات</option>
+                            <option value="sandwiches">ساندوتشات</option>
+                            <option value="drinks">مشروبات</option>
+                            <option value="desserts">حلويات</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (جنيه)</label>
+                        <input type="number" id="itemPrice" placeholder="0" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة</label>
+                        <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="itemOffer" style="width: auto;">
+                            <span>عرض خاص</span>
+                        </label>
+                    </div>
+                    <div class="form-group" id="discountGroup" style="display: none;">
+                        <label>نسبة الخصم %</label>
+                        <input type="number" id="itemDiscount" placeholder="0" min="0" max="100">
+                    </div>
+                    <button type="submit" class="submit-order">حفظ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications-container" id="notificationsContainer"></div>
+
+    <!-- Notification Sound - Looping Bell -->
+    <audio id="notificationSound" preload="auto" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3" type="audio/mpeg">
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+            type="audio/wav">
+    </audio>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
